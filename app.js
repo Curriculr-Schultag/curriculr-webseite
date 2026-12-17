@@ -2,6 +2,7 @@
   "use strict";
   var grid = document.getElementById("grid");
   var filters = document.getElementById("filters");
+  var pan = document.getElementById("pan");
   var state = { all: [], cats: [], active: "alle" };
   document.getElementById("jahr").textContent = new Date().getFullYear();
 
@@ -14,37 +15,30 @@
     (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
     return n;
   }
-  function link(href, text, cls, extra) {
-    var a = el("a", Object.assign({ href: href, "class": "btn " + cls, text: text }, extra || {}));
-    if (/^https?:/.test(href)) { a.rel = "noopener"; }
+  function link(href, text, cls) {
+    var a = el("a", { href: href, "class": "btn btn-sm " + cls, text: text });
+    if (/^https?:/.test(href)) a.rel = "noopener";
     return a;
   }
 
-  function card(p, catLabel) {
-    var shot = p.shot
-      ? el("div", { "class": "shot" }, [el("img", { src: p.shot, alt: p.shotAlt || "", loading: "lazy", width: 1200, height: 675 })])
-      : el("div", { "class": "shot none", "aria-hidden": "true" }, [el("span", { text: ":" }), el("b", { text: p.name.charAt(0) })]);
-    var badges = el("div", { "class": "badges" }, [
-      el("span", { "class": "badge", text: catLabel }),
-      el("span", { "class": "badge", text: p.type }),
-      p.status ? el("span", { "class": "badge", text: p.status }) : null,
-      p.dataClass ? el("span", { "class": "badge", text: "Datenklasse " + p.dataClass }) : null,
-      p.privateRepo ? el("span", { "class": "badge warn", text: "Code nicht öffentlich" }) : null
-    ]);
-    var actions = el("div", { "class": "actions" }, [
-      p.live ? link(p.live, "Öffnen", "btn-solid") : null,
-      p.download ? link(p.download, "Herunterladen", "btn-solid") : null,
-      p.repo ? link(p.repo, "Code auf GitHub", "btn-line") : null
-    ]);
-    var body = el("div", { "class": "body" }, [
-      el("h3", { text: p.name }),
-      el("p", { "class": "tag", text: p.tagline }),
-      el("p", { "class": "desc", text: p.description }),
-      badges,
-      actions,
-      p.repoNote ? el("p", { "class": "note", text: p.repoNote }) : null
-    ]);
-    return el("li", {}, [el("article", { "class": "card" }, [shot, body])]);
+  /* Ledger-Zeile */
+  function row(p, catLabel) {
+    var meta = [catLabel, p.type, p.status, p.dataClass ? "Datenklasse " + p.dataClass : null].filter(Boolean).join(", ");
+    var metaP = el("p", { "class": "meta", text: meta });
+    if (p.privateRepo) {
+      metaP.appendChild(document.createTextNode(". "));
+      metaP.appendChild(el("span", { "class": "warn", text: "Code nicht öffentlich" }));
+    }
+    return el("li", {}, [el("article", { "class": "card" }, [
+      el("div", {}, [el("h3", { text: p.name }), el("p", { "class": "tag", text: p.tagline })]),
+      el("div", {}, [el("p", { "class": "desc", text: p.description }), metaP]),
+      el("div", { "class": "actions" }, [
+        p.live ? link(p.live, "Öffnen", "btn-solid") : null,
+        p.download ? link(p.download, "Herunterladen", "btn-solid") : null,
+        p.repo ? link(p.repo, "Code auf GitHub", "btn-line") : null,
+        p.repoNote ? el("p", { "class": "note", text: p.repoNote }) : null
+      ])
+    ])]);
   }
 
   function render() {
@@ -53,7 +47,7 @@
     if (!list.length) { grid.appendChild(el("li", { "class": "empty", text: "Hier gibt es noch keine Projekte." })); return; }
     list.forEach(function (p) {
       var c = state.cats.filter(function (x) { return x.id === p.category; })[0];
-      grid.appendChild(card(p, c ? c.label : ""));
+      grid.appendChild(row(p, c ? c.label : ""));
     });
   }
 
@@ -67,13 +61,45 @@
     });
   }
 
+  /* Galeriestreifen: Projekte mit Screenshot, wechselnde Formate */
+  function renderPan() {
+    var shapes = ["tall", "low", "square", "wide"];
+    state.all.filter(function (p) { return p.shot && p.live; }).forEach(function (p, i) {
+      var fig = el("figure", { "class": shapes[i % shapes.length] }, [
+        el("a", { href: p.live, rel: "noopener", draggable: "false" }, [
+          el("div", { "class": "art" }, [el("img", { src: p.shot, alt: p.shotAlt || "", width: 1200, height: 750, draggable: "false" })]),
+          el("figcaption", {}, [el("b", { text: p.name }), document.createTextNode(p.tagline)])
+        ])
+      ]);
+      pan.appendChild(fig);
+    });
+    var down = false, startX = 0, startLeft = 0, moved = false;
+    pan.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse") return;
+      down = true; moved = false; startX = e.clientX; startLeft = pan.scrollLeft;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 5) { moved = true; pan.classList.add("drag"); }
+      if (moved) pan.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener("pointerup", function () { down = false; pan.classList.remove("drag"); });
+    pan.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+    pan.addEventListener("keydown", function (e) {
+      if (e.target !== pan) return;
+      var step = Math.round(pan.clientWidth * 0.6);
+      if (e.key === "ArrowRight") { pan.scrollBy({ left: step }); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { pan.scrollBy({ left: -step }); e.preventDefault(); }
+    });
+  }
+
   fetch("projects.json")
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { state.all = d.projects; state.cats = d.categories; renderFilters(); render(); })
+    .then(function (d) { state.all = d.projects; state.cats = d.categories; renderFilters(); render(); renderPan(); })
     .catch(function () {
       grid.textContent = "";
-      var li = el("li", {}, [document.createTextNode("Die Projektliste konnte nicht geladen werden. Alle Projekte stehen auf "),
-        el("a", { href: "https://github.com/Curriculr-Schultag", text: "GitHub" }), document.createTextNode(".")]);
-      grid.appendChild(li);
+      grid.appendChild(el("li", { "class": "empty" }, [document.createTextNode("Die Projektliste konnte nicht geladen werden. Alle Projekte stehen auf "),
+        el("a", { href: "https://github.com/Curriculr-Schultag", text: "GitHub" }), document.createTextNode(".")]));
     });
 })();
