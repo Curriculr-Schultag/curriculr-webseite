@@ -1,0 +1,143 @@
+{
+  "github": {
+    "org": "https://github.com/Curriculr-Schultag",
+    "user": "https://github.com/juwagn"
+  },
+  "categories": [
+    {
+      "id": "unterricht",
+      "label": "Unterricht"
+    },
+    {
+      "id": "bewertung",
+      "label": "Bewertung"
+    },
+    {
+      "id": "planung",
+      "label": "Planung"
+    },
+    {
+      "id": "organisation",
+      "label": "Organisation"
+    }
+  ],
+  "projects": [
+    {
+      "id": "federmaeppchen",
+      "name": "Federmäppchen",
+      "tagline": "Alle Werkzeuge hinter einer Adresse",
+      "description": "Eine Übersichtsseite mit Kacheln, über die Lehrkräfte die Curricu:lr-Werkzeuge öffnen. Lässt sich über IServ oder die Schulhomepage einbinden.",
+      "category": "organisation",
+      "type": "Website",
+      "status": "Erprobung",
+      "dataClass": "0",
+      "live": "https://curriculr-schultag.github.io/curriculr-federmaeppchen/",
+      "repo": "https://github.com/Curriculr-Schultag/curriculr-federmaeppchen",
+      "shot": "assets/shots/federmaeppchen.webp",
+      "shotAlt": "Übersichtsseite des Federmäppchens mit Kacheln für alle Werkzeuge"
+    },
+    {
+      "id": "notenschluessel",
+      "name": "Notenschlüssel",
+      "tagline": "Punkte in Noten umrechnen",
+      "description": "Notenskalen für NRW prüfen, Punktgrenzen berechnen, Notenspiegel erstellen und Transparenzbögen drucken. Läuft offline in einer einzelnen HTML-Datei.",
+      "category": "bewertung",
+      "type": "Website",
+      "status": "Erprobung",
+      "dataClass": "2",
+      "live": "https://curriculr-schultag.github.io/curriculr-notenschluessel/",
+      "repo": "https://github.com/Curriculr-Schultag/curriculr-notenschluessel",
+      "shot": "assets/shots/notenschluessel.webp",
+      "shotAlt": "Notenschlüssel mit Skalen-Editor, Notentabelle und Diagramm"
+    },
+    {
+      "id": "rubriken",
+      "name": "Rubriken",
+      "tagline": "Referate live bewerten",
+      "description": "Vorträge mit Stoppuhr und gewichteten Kriterien bewerten und direkt danach eine Rückmeldung ausgeben – kopieren oder drucken. Ohne Server und ohne Anmeldung.",
+      "category": "bewertung",
+      "type": "Website",
+      "dataClass": "0",
+      "live": "https://curriculr-schultag.github.io/curriculr-rubriken/",
+      "repo": "https://github.com/Curriculr-Schultag/curriculr-rubriken",
+      "shot": "assets/shots/rubriken.webp",
+      "shotAlt": "Live-Bewertung mit Stoppuhr, Vorlagenwahl und Kriterien"
+    },
+    {
+      "id": "promptgenerator",
+      "name": "Promptgenerator",
+      "tagline": "Gute Aufträge an KI-Dienste",
+      "description": "Stellt strukturierte Prompts für Stunde, Reihe, Klassenarbeit, Klausur und Erwartungshorizont zusammen, dazu 21 Handlungsfelder der Schulentwicklung. Speichert und überträgt keine Eingaben.",
+      "category": "unterricht",
+      "type": "Website",
+      "dataClass": "0",
+      "live": "https://curriculr-schultag.github.io/curriculr-promptgenerator/",
+      "repo": "https://github.com/Curriculr-Schultag/curriculr-promptgenerator",
+      "shot": "assets/shots/promptgenerator.webp",
+      "shotAlt": "Promptgenerator mit Formular und Promptvorschau"
+    },
+    {
+      "id": "sitzplan",
+      "name": "Sitzplan",
+      "tagline": "Sitzpläne planen und drucken",
+      "description": "Der Sitzplanrechner beginnt mit Nummern statt Namen. Klarnamen gibt es erst nach ausdrücklicher Bestätigung. Teil des Federmäppchens.",
+      "category": "unterricht",
+      "type": "Website",
+      "dataClass": "2",
+      "live": "https://curriculr-schultag.github.io/curriculr-federmaeppchen/sitzplan.html",
+      "repo": "https://github.com/Curriculr-Schultag/curriculr-federmaeppchen",
+      "repoNote": "Teil des Federmäppchens"
+    },
+    {
+      "id": "klausuruhr",
+      "name": "Klausuruhr",
+      "tagline": "Die Uhr für die Klausur",
+      "description": "Zeitanzeige für Klausuren und Prüfungen. Zeitdaten werden nach einem Neuladen aus dem Sitzungsspeicher wiederhergestellt. Teil des Federmäppchens.",
+      "category": "bewertung",
+      "type": "Website",
+      "live": "https://curriculr-schultag.github.io/curriculr-federmaeppchen/klausuruhr.html",
+      "repo": "https://github.com/Curriculr-Schultag/curriculr-federmaeppchen",
+      "repoNote": "Teil des Federmäppchens"
+    },
+    {
+      "id": "planner",
+      "name": "Planner",
+      "tagline": "Der Jahresplan der Schule",
+      "description": "Werkzeug für Schulleitungen: Jahresplan mit Ferien, Kategorien und Gruppen anlegen und nach WordPress und IServ (ICS) veröffentlichen. Mit Undo, Vorlagen und PDF-Druck.",
+      "category": "planung",
+      "type": "Website",
+      "live": "https://juwagn.github.io/curriculr-planner/",
+      "repo": "https://github.com/juwagn/curriculr-planner"
+    },
+    {
+      "id": "terminplan",
+      "name": "Terminplan",
+      "tagline": "Der Schulkalender für WordPress",
+      "description": "WordPress-Plugin, das den IServ-Kalender als interaktiven Terminplan auf die Schulwebsite bringt: Quartals- und Jahresansicht, Filter, Suche, Dark Mode und PDF-Export.",
+      "category": "planung",
+      "type": "WordPress-Plugin",
+      "live": "https://juwagn.github.io/curriculr-terminplan/",
+      "repo": "https://github.com/juwagn/curriculr-terminplan",
+      "status": "Version 4.20"
+    },
+    {
+      "id": "klausurplaner",
+      "name": "Klausurplaner",
+      "tagline": "Klausurplanung für die Oberstufe",
+      "description": "Plant Klausuren mit Räumen, Zeiten und Aufsichten und verbindet sich mit IServ und WordPress.",
+      "category": "planung",
+      "type": "Website",
+      "privateRepo": true
+    },
+    {
+      "id": "mail-workspace",
+      "name": "Mail-Workspace",
+      "tagline": "Schule und Privat sauber getrennt",
+      "description": "Thunderbird-Add-on und Theme: Workspaces für Schule und Privat, Sende-Wächter gegen falsche Absender, Später senden, Textbausteine und ein Sichtschutz fürs Klassenzimmer.",
+      "category": "organisation",
+      "type": "Thunderbird-Add-on",
+      "repo": "https://github.com/juwagn/curriculr-mail-workspace",
+      "download": "https://github.com/juwagn/curriculr-mail-workspace/releases"
+    }
+  ]
+}
